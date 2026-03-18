@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Team21 AI Builder – Niveau 2 (CONSTRUIRE)</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f1eb;
+    --accent: #e8420a;
+    --gold: #c89a2e;
+    --mid: #4a4a3f;
+    --faint: #e0dbd2;
+    --week1: #1a3a5c;
+    --week2: #1e5c3a;
+    --week3: #5c3a1a;
+    --week4: #5c1a3a;
+    --capstone: #3a1a5c;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 56px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.12;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 20%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.1;
+  }
+  .hero-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub {
+    margin-top: 16px;
+    font-size: 14px;
+    color: #b0ac9f;
+    max-width: 520px;
+    font-weight: 300;
+  }
+  .hero-meta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .meta-pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .meta-pill span { color: var(--gold); margin-right: 5px; }
+
+  .register-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border-radius: 6px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .register-btn:hover { background: #c93508; transform: translateY(-1px); }
+  .register-btn .btn-icon { font-size: 16px; }
+
+  .weeks { padding: 32px 32px 0; display: flex; flex-direction: column; gap: 2px; }
+
+  .week-card {
+    overflow: hidden;
+    border-left: 4px solid transparent;
+    background: white;
+  }
+  .week-card:first-child { border-radius: 8px 8px 0 0; }
+  .week-card:last-child { border-radius: 0 0 8px 8px; }
+  .week-card.w1  { border-left-color: var(--week1); }
+  .week-card.w2  { border-left-color: var(--week2); }
+  .week-card.w3  { border-left-color: var(--week3); }
+  .week-card.w4a { border-left-color: var(--week4); }
+  .week-card.w4b { border-left-color: #8b1a5c; }
+  .week-card.w56 { border-left-color: var(--capstone); }
+
+  .week-header {
+    padding: 20px 24px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .week-badge {
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    text-align: center;
+    color: white;
+  }
+  .w1  .week-badge { background: var(--week1); }
+  .w2  .week-badge { background: var(--week2); }
+  .w3  .week-badge { background: var(--week3); }
+  .w4a .week-badge { background: var(--week4); }
+  .w4b .week-badge { background: #8b1a5c; }
+  .w56 .week-badge { background: var(--capstone); }
+
+  .week-title-block { flex: 1; }
+  .week-num { font-size: 9px; text-transform: uppercase; letter-spacing: 0.18em; color: #999; font-weight: 500; margin-bottom: 3px; }
+  .week-title { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--ink); line-height: 1.2; }
+  .week-objective { margin-top: 3px; font-size: 12px; color: var(--mid); font-weight: 300; }
+
+  .week-body { padding: 0 24px 22px 86px; }
+
+  .modules-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.16em; color: #aaa; font-weight: 600; margin-bottom: 10px; }
+  .modules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 14px; }
+  .module-chip { background: var(--faint); border-radius: 5px; padding: 7px 10px; font-size: 11.5px; font-weight: 500; color: var(--ink); line-height: 1.3; }
+  .module-chip .chip-icon { margin-right: 5px; }
+
+  .outcome-box {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 5px;
+    padding: 11px 15px;
+    font-size: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .outcome-box .out-label {
+    flex-shrink: 0;
+    font-family: 'Syne', sans-serif;
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    padding-top: 2px;
+    font-weight: 700;
+  }
+
+  .deliverables-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .deliverable-item { background: var(--faint); border-radius: 7px; padding: 13px; }
+  .deliverable-item .d-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    -webkit-text-stroke: 1.5px var(--accent);
+    color: transparent;
+    display: block;
+    margin-bottom: 5px;
+    line-height: 1;
+  }
+  .deliverable-item .d-title { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+  .deliverable-item .d-desc { font-size: 11px; color: var(--mid); font-weight: 300; }
+
+  .transformation { margin: 32px 32px 0; padding-bottom: 56px; }
+  .transform-header { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mid); margin-bottom: 16px; }
+  .transform-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .transform-item { background: var(--ink); color: var(--paper); border-radius: 7px; padding: 12px 14px; font-size: 12px; display: flex; gap: 8px; align-items: flex-start; }
+  .transform-item .tick { color: #4ccc84; font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+
+  .divider { height: 1px; background: var(--faint); margin: 0 24px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-label">Team21 Academy · Programme de Littératie en IA</div>
+  <h1>IA Builder<br/><em>Niveau 2 :</em> CONSTRUIRE</h1>
+  <p class="hero-sub">Une formation intensive de 6 semaines où les apprenants cessent de consommer l'IA et commencent à construire avec elle — créant de vrais systèmes, des sources de revenus et une présence numérique complète.</p>
+  <div class="hero-meta">
+    <div class="meta-pill"><span>⏱</span> 6 Semaines</div>
+    <div class="meta-pill"><span>🛠</span> Axé Projets</div>
+    <div class="meta-pill"><span>🌍</span> Bilingue (FR/EN)</div>
+    <div class="meta-pill"><span>🎓</span> Suite du Niveau 1</div>
+  </div>
+  <a class="register-btn" href="https://wa.me/237694294406?text=Je%20suis%20pr%C3%AAt%20pour%20le%20Niveau%202" target="_blank">
+    <span class="btn-icon">💬</span> S'inscrire Maintenant
+  </a>
+</header>
+
+<div class="weeks">
+
+  <!-- S1 -->
+  <div class="week-card w1">
+    <div class="week-header">
+      <div class="week-badge">S1</div>
+      <div class="week-title-block">
+        <div class="week-num">Semaine 1</div>
+        <div class="week-title">Penser Plus Intelligemment — Maîtrise Avancée de l'IA</div>
+        <div class="week-objective">Améliorer la façon dont les apprenants pensent, formulent des requêtes et interagissent avec les outils d'IA à un niveau stratégique.</div>
+      </div>
+    </div>
+    <div class="week-body">
+      <div class="modules-label">Modules Principaux</div>
+      <div class="modules-grid">
+        <div class="module-chip"><span class="chip-icon">🎯</span>Ingénierie avancée des prompts — précision, chaînage &amp; roleplay</div>
+        <div class="module-chip"><span class="chip-icon">🔬</span>Google AI Studio — introduction à l'écosystème Gemini</div>
+        <div class="module-chip"><span class="chip-icon">📄</span>Claude Avancé — flux longs &amp; sorties structurées</div>
+        <div class="module-chip"><span class="chip-icon">💻</span>Replit — environnement de développement propulsé par l'IA</div>
+      </div>
+      <div class="outcome-box">
+        <span class="out-label">Résultat</span>
+        <span>Les apprenants passent du simple prompting à la pensée stratégique en IA — sachant quel outil utiliser, comment formuler des tâches complexes et enchaîner les résultats entre plateformes.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- S2 -->
+  <div class="week-card w2">
+    <div class="week-header">
+      <div class="week-badge">S2</div>
+      <div class="week-title-block">
+        <div class="week-num">Semaine 2</div>
+        <div class="week-title">Construire Votre Système</div>
+        <div class="week-objective">Transformer les sorties de l'IA en véritables systèmes numériques déployables.</div>
+      </div>
+    </div>
+    <div class="week-body">
+      <div class="modules-label">Modules Principaux</div>
+      <div class="modules-grid">
+        <div class="module-chip"><span class="chip-icon">🏗</span>Google AI Studio + Gemini → Génération de projets HTML</div>
+        <div class="module-chip"><span class="chip-icon">🗂</span>GitHub — contrôle de version &amp; hébergement</div>
+        <div class="module-chip"><span class="chip-icon">🔗</span>Claude + flux de travail GitHub</div>
+        <div class="module-chip"><span class="chip-icon">⚙️</span>Replit + intégration GitHub</div>
+        <div class="module-chip"><span class="chip-icon">🌐</span>Déploiement de sites web (nom de domaine personnalisé)</div>
+      </div>
+      <div class="outcome-box">
+        <span class="out-label">Résultat</span>
+        <span>Les apprenants construisent et déploient leur premier site web ou système numérique propulsé par l'IA, en utilisant un flux de travail multi-outils ancré dans la réalité professionnelle.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- S3 -->
+  <div class="week-card w3">
+    <div class="week-header">
+      <div class="week-badge">S3</div>
+      <div class="week-title-block">
+        <div class="week-num">Semaine 3</div>
+        <div class="week-title">Automatiser Vos Flux de Travail</div>
+        <div class="week-objective">Éliminer les tâches répétitives en construisant des systèmes d'automatisation intelligents.</div>
+      </div>
+    </div>
+    <div class="week-body">
+      <div class="modules-label">Modules Principaux</div>
+      <div class="modules-grid">
+        <div class="module-chip"><span class="chip-icon">⚡</span>Make (ex-Integromat) — scénarios d'automatisation avancés</div>
+        <div class="module-chip"><span class="chip-icon">🔄</span>Zapier — déclencheurs &amp; intégrations de flux</div>
+        <div class="module-chip"><span class="chip-icon">🧠</span>NotebookLM — recherche approfondie &amp; intelligence de contenu</div>
+      </div>
+      <div class="outcome-box">
+        <span class="out-label">Résultat</span>
+        <span>Les apprenants conçoivent et déploient des systèmes automatisés qui récupèrent des heures de travail manuel et augmentent la productivité personnelle et professionnelle.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- S4 -->
+  <div class="week-card w4a">
+    <div class="week-header">
+      <div class="week-badge">S4</div>
+      <div class="week-title-block">
+        <div class="week-num">Semaine 4</div>
+        <div class="week-title">Construire Votre Studio Médiatique</div>
+        <div class="week-objective">Créer du contenu numérique de haute qualité avec le professionnalisme et la cohérence d'une marque établie.</div>
+      </div>
+    </div>
+    <div class="week-body">
+      <div class="modules-label">Modules Principaux</div>
+      <div class="modules-grid">
+        <div class="module-chip"><span class="chip-icon">🎬</span>Gemini pour le Storyboard — planification de contenu assistée par IA</div>
+        <div class="module-chip"><span class="chip-icon">🎨</span>Principes du Design — esthétique visuelle et sonore</div>
+        <div class="module-chip"><span class="chip-icon">🪪</span>Identité Visuelle &amp; Charte Graphique</div>
+        <div class="module-chip"><span class="chip-icon">📹</span>Production de Contenu Professionnel — vidéo, images &amp; audio</div>
+      </div>
+      <div class="outcome-box">
+        <span class="out-label">Résultat</span>
+        <span>Les apprenants disposent d'un système de production de contenu fonctionnel et propulsé par l'IA, capable de générer des médias de qualité professionnelle de façon constante.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- S4+ -->
+  <div class="week-card w4b">
+    <div class="week-header">
+      <div class="week-badge">S4+</div>
+      <div class="week-title-block">
+        <div class="week-num">Semaine 4 — Prolongée</div>
+        <div class="week-title">Construire Vos Revenus</div>
+        <div class="week-objective">Convertir les compétences acquises en sources de revenus réelles et immédiates.</div>
+      </div>
+    </div>
+    <div class="week-body">
+      <div class="modules-label">Plateformes &amp; Canaux</div>
+      <div class="modules-grid">
+        <div class="module-chip"><span class="chip-icon">🛒</span>Selar — vendre des produits numériques au public africain</div>
+        <div class="module-chip"><span class="chip-icon">🌍</span>Fiverr — lancer des services freelance IA à l'international</div>
+        <div class="module-chip"><span class="chip-icon">🤝</span>Terawork — construire une clientèle africaine avec moins de concurrence</div>
+        <div class="module-chip"><span class="chip-icon">💼</span>LinkedIn — acquisition directe de clients &amp; réseautage professionnel</div>
+        <div class="module-chip"><span class="chip-icon">👥</span>Facebook &amp; WhatsApp — exploiter les réseaux personnels &amp; groupes</div>
+        <div class="module-chip"><span class="chip-icon">🔀</span>Stratégie multi-plateformes — combiner les canaux pour des revenus durables</div>
+      </div>
+      <div class="outcome-box">
+        <span class="out-label">Résultat</span>
+        <span>Les apprenants lancent au moins 1 à 2 canaux de revenus réels et développent une stratégie personnelle combinant plateformes, clients directs et réseau existant pour un revenu durable.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- S5-6 -->
+  <div class="week-card w56">
+    <div class="week-header">
+      <div class="week-badge">S5–6</div>
+      <div class="week-title-block">
+        <div class="week-num">Semaines 5 &amp; 6</div>
+        <div class="week-title">Projet Final — Construire &amp; Lancer</div>
+        <div class="week-objective">Exécuter des projets concrets dans tous les domaines couverts par la formation, pour produire un portfolio complet et prêt à être lancé.</div>
+      </div>
+    </div>
+    <div class="week-body">
+      <div class="modules-label">Livrables Obligatoires</div>
+      <div class="deliverables-grid">
+        <div class="deliverable-item">
+          <span class="d-num">01</span>
+          <div class="d-title">Produits Numériques</div>
+          <div class="d-desc">Créer et publier au moins 2 livres ou ressources numériques à vendre ou distribuer.</div>
+        </div>
+        <div class="deliverable-item">
+          <span class="d-num">02</span>
+          <div class="d-title">Développement Web</div>
+          <div class="d-desc">Construire votre site personnel + au moins 1 site client en ligne (entreprise réelle).</div>
+        </div>
+        <div class="deliverable-item">
+          <span class="d-num">03</span>
+          <div class="d-title">Plateforme Communautaire</div>
+          <div class="d-desc">Créer un site multilingue conçu pour l'engagement communautaire.</div>
+        </div>
+        <div class="deliverable-item">
+          <span class="d-num">04</span>
+          <div class="d-title">Portfolio Professionnel</div>
+          <div class="d-desc">CV/portfolio en ligne pour vous-même + un pour un client (2 au total).</div>
+        </div>
+        <div class="deliverable-item">
+          <span class="d-num">05</span>
+          <div class="d-title">Projet d'Automatisation</div>
+          <div class="d-desc">Identifier un processus répétitif réel et l'automatiser de bout en bout.</div>
+        </div>
+        <div class="deliverable-item">
+          <span class="d-num">06</span>
+          <div class="d-title">Cours en Ligne</div>
+          <div class="d-desc">Créer un cours structuré avec système de connexion, modules et remise de certificat.</div>
+        </div>
+        <div class="deliverable-item">
+          <span class="d-num">07</span>
+          <div class="d-title">Moteur de Contenu</div>
+          <div class="d-desc">Lancer une chaîne YouTube sans visage (min. 10 vidéos) + compte Spotify/podcast (min. 5 épisodes) + TikTok (min. 4 vidéos scriptées).</div>
+        </div>
+      </div>
+      <div class="outcome-box">
+        <span class="out-label">Résultat Final</span>
+        <span>À la fin de la semaine 6, chaque apprenant dispose d'un portfolio déployé, documenté et monétisable — pas de la théorie, mais du travail livré.</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="transformation">
+  <div class="transform-header">Transformation Finale — Ce Que Chaque Diplômé Possède</div>
+  <div class="transform-grid">
+    <div class="transform-item"><span class="tick">✓</span><span>Sites web fonctionnels et déployés</span></div>
+    <div class="transform-item"><span class="tick">✓</span><span>Produits numériques monétisables</span></div>
+    <div class="transform-item"><span class="tick">✓</span><span>Flux de travail automatisés</span></div>
+    <div class="transform-item"><span class="tick">✓</span><span>Un système de production de contenu</span></div>
+    <div class="transform-item"><span class="tick">✓</span><span>Une chaîne YouTube active</span></div>
+    <div class="transform-item"><span class="tick">✓</span><span>Un podcast en ligne sur Spotify</span></div>
+    <div class="transform-item"><span class="tick">✓</span><span>Une présence TikTok active</span></div>
+    <div class="transform-item"><span class="tick">✓</span><span>Une entreprise ou offre de service réelle</span></div>
+    <div class="transform-item"><span class="tick">✓</span><span>Une identité professionnelle en ligne complète</span></div>
+  </div>
+</div>
+
+</body>
+</html>
